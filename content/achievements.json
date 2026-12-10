@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "dasdasdasd-d9j0",
+    "title": "dasdasdasd",
+    "summary": "asdasdadasdasdad",
+    "body": "asdasdasdasdsadadasdasdasdasd",
+    "date": "2026-12-10",
+    "category": "asdasdas",
+    "organization": "",
+    "location": "",
+    "url": "",
+    "images": [
+      {
+        "src": "images/mxhxd85pk6fb-111-page-0001-2.jpg",
+        "caption": "",
+        "alt": "dasdasdasd"
+      }
+    ],
+    "status": "published",
+    "order": 1,
+    "createdAt": "2026-12-10T19:03:18.396Z",
+    "updatedAt": "2026-12-10T19:03:18.396Z"
+  }
+]
