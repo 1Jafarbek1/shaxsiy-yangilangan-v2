@@ -181,7 +181,7 @@ function postPage(sec, id) {
 
   const chips = [
     `<span class="hl">${esc(type.one)}</span>`,
-    post.category,
+    post.category && post.category !== type.one ? post.category : "",
     post.author,
     post.status,
     fmt(post.date),
@@ -654,6 +654,18 @@ function wire(parts) {
       }, 2200);
     };
   }
+
+  // Rasm topilmasa (fayl yuklanmagan yoki manzil xato boʻlsa), buzilgan rasm
+  // belgisi koʻrinmasin: rasm yashiriladi.
+  $$("img", $("#app")).forEach((image) => {
+    const hide = () => {
+      const figure = image.closest("figure");
+      if (figure) figure.remove();
+      else image.classList.add("img-x");
+    };
+    image.addEventListener("error", hide, { once: true });
+    if (image.complete && image.naturalWidth === 0) hide();
+  });
 
   // Koʻrinib turgan boʻlimlar sekin paydo boʻladi.
   reveal();

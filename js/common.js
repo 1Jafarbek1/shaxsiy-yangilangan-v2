@@ -116,7 +116,13 @@ function searchTerms(query) {
 function safeUrl(value, options = {}) {
   const url = String(value || "").trim();
   if (!url) return "";
-  if (options.local && /^(images\/|\.\/images\/|\/images\/)/.test(url)) return url;
+  // Mahalliy rasm manzili doim "/images/..." koʻrinishida (boshida "/" bilan) qaytadi.
+  // Busiz ichki sahifalarda (masalan /kitoblar/kitob-nomi) rasm manzili
+  // "/kitoblar/images/..." boʻlib qolib, rasm ochilmaydi (404).
+  if (options.local && /^(images\/|\.\/images\/|\/images\/)/.test(url)) {
+    const clean = url.replace(/^\.?\/+/, "");
+    return /^[a-z]+:/i.test(clean) ? "" : "/" + clean;
+  }
   if (options.mailto && /^mailto:/i.test(url)) return url;
   try {
     const parsed = new URL(url);
@@ -158,8 +164,10 @@ function contrastRatio(foreground, background) {
 // ## sarlavha, ### sarlavha, **qalin**, *qiya*, [matn](havola), ![izoh](rasm),
 // - roʻyxat va > iqtibos. Avval matn xavfsiz qilinadi, keyin belgilar almashtiriladi.
 function md(source) {
-  const renderImage = (match, alt, url) =>
-    safeUrl(url, { local: true }) ? `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : match;
+  const renderImage = (match, alt, url) => {
+    const source = safeUrl(url, { local: true });
+    return source ? `<img src="${esc(source)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : match;
+  };
   const renderLink = (match, text, url) =>
     safeUrl(url) ? `<a href="${esc(safeUrl(url))}" rel="noopener noreferrer">${text}</a>` : match;
 

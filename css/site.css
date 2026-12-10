@@ -72,7 +72,9 @@ section.s{margin-top:6rem}
 .mid{text-align:center;margin-top:2.5rem}.note{padding:1.4rem 1.6rem;border:1px dashed var(--bd);border-radius:20px;color:var(--mu)}
 .crumb{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.95rem;color:var(--mu);margin-bottom:1.6rem}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .art{max-width:46rem;margin-inline:auto}.art h1{font-size:clamp(2rem,4.6vw,3.2rem);margin:1rem 0 1.4rem;text-wrap:balance}
-.mt{display:flex;flex-wrap:wrap;gap:.5rem}.mt span{padding:.25rem .8rem;border-radius:999px;background:var(--sf);font-size:.92rem}.mt .hl{padding:.25rem .8rem;border-radius:999px}
+.mt{display:flex;flex-wrap:wrap;gap:.5rem}.mt span{padding:.25rem .8rem;border-radius:999px;background:var(--sf);font-size:.92rem}.mt .hl,.mt span.hl{padding:.25rem .8rem;border-radius:999px;background:var(--acc);color:#191A23}
+/* Rasm topilmasa (fayl yuklanmagan yoki oʻchirilgan) buzilgan belgi koʻrinmaydi. */
+img.img-x{display:none}
 .cover{width:100%;max-height:28rem;object-fit:cover;border-radius:28px;margin:1.2rem 0 2rem;border:1px solid var(--bd)}
 .prose{font:400 1.2rem/1.8 var(--ser)}.prose h2{font:700 1.6rem/1.2 var(--ui);margin:2.2rem 0 .8rem}.prose h3{font:700 1.25rem/1.2 var(--ui);margin:1.8rem 0 .6rem}
 .prose p{margin:0 0 1.3rem}.prose figure{margin:2rem 0}.prose img{border-radius:20px}.prose a{text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:3px}
@@ -91,11 +93,16 @@ footer{padding:0}.ft{background:var(--dk);color:#fff;border-radius:var(--r) var(
 .fl{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid #3A3D52;color:#C4C6D2;font-size:.95rem}.fl a{color:var(--acc)}.fl span:first-child{margin-right:auto}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}.rv.in{opacity:1}
 @media (max-width:1000px){.hero{grid-template-columns:1fr;padding-top:2rem}.il{max-height:20rem}.pgrid{grid-template-columns:1fr 1fr}.poem,.ab,.ag{grid-template-columns:1fr}.sh{flex-direction:column;align-items:flex-start;gap:1rem}}
-@media (max-width:820px){.hd nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:.2rem;padding:.8rem 20px 1.2rem;background:var(--bg);border-bottom:1px solid var(--ln)}
+/* 1000px dan tor ekranda menyu tugma orqasiga yashiriladi:
+   shunda sarlavha va menyu bir qatorga sigʻmay, sahifa yon tomonga surilmaydi. */
+@media (max-width:1099px){.hd nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:.2rem;padding:.8rem 20px 1.2rem;background:var(--bg);border-bottom:1px solid var(--ln)}
 .hd[data-open] nav{display:flex}.hd nav a{padding:.7rem 0}#mb{display:grid}.sbtn{display:none}.theme{margin-left:auto}}
 @media (max-width:700px){:root{--r:28px}body{font-size:1rem}.sg,.pgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.sc{padding:1.5rem;min-height:13rem}.lb{font-size:1.35rem}
 section.s{margin-top:4rem}.dk{padding:1.8rem}.dc,.dc:first-child{padding:1.4rem 0;border-left:0;border-top:1px solid #B9FF66}.dc:first-child{border-top:0;padding-top:0}.pager{grid-template-columns:1fr}.pager a.r{text-align:left}
 .prose{font-size:1.12rem}.sher .prose{font-size:1.3rem}.btn{width:100%}.acts{flex-direction:column}.sbx{flex-direction:column}.pc{border-radius:24px}.hb{gap:.6rem}.brand{font-size:1.1rem}.ft nav{gap:.4rem 1.4rem}}
+/* Juda tor ekran (320px): ijtimoiy kartochka ichidagi tugma matni 
+   keyingi qatorga tushadi, shunda sahifa yon tomonga surilmaydi. */
+@media (max-width:360px){.soc-card{flex-wrap:wrap}.soc-act{margin-left:0}.soc-body{flex:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 
 /* ===== Qo'shimchalar: orqa fon, kursor, yuklash, silliq o'tishlar, ikonlar ===== */
@@ -183,7 +190,9 @@ body{position:relative;display:flex;flex-direction:column;min-height:100vh;min-h
 /* ===== Ijtimoiy tarmoq kartochkalari (bosh sahifa, "Men haqimda", footer) ===== */
 /* Ranglar har bir kartochka uchun HTML ichida (content/social.json dan) beriladi,
    shuning uchun bu yerda faqat tuzilish va joylashuv yozilgan. */
-nav a{white-space:nowrap}
+/* Faqat sarlavha menyusidagi havolalar bir qatorda turadi. Boshqa joyda
+   (masalan "Oldingisi / Keyingisi" blokida) uzun sarlavha qatorga boʻlinishi kerak. */
+.hd nav a{white-space:nowrap}
 .soc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1rem}
 .soc-card{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;border-radius:22px;border:1px solid var(--s-bd);background:var(--s-bg);color:var(--s-tx);text-decoration:none;transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s;min-height:4.4rem}
 .soc-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px -16px rgba(0,0,0,.45)}
